@@ -18,7 +18,7 @@ Tô màu bằng số tháng đầu ở [Khối 2](../docs/08-khoi-2-so-thang-dau
 | VẬN HÀNH | O2 | Tỷ lệ huỷ gói tháng | Chưa có kỳ gia hạn nào trong tháng đầu | ≤ 5,6% / 5,6–11,3% / > 11,3% mỗi tháng | TỰ TÍNH | G1 · trễ 3–6 tháng | XÁM |
 | VẬN HÀNH | O3 | Chi phí AI người miễn phí trên mỗi người trả tiền | 9.000 × 2.500đ = 22.500.000đ ÷ 610 ≈ 36.885đ | ≤ 1.000đ / 1.000–36.000đ / > 36.000đ | TỰ TÍNH | G2 · trễ 1 tháng | ĐỎ |
 | KẾT QUẢ | G1 | LTV / CAC | Cần O2 thật, chưa tính được | ≥ 3 / 1,5–3 / < 1,5 | TỰ TÍNH | (kết quả) | XÁM |
-| KẾT QUẢ | G2 | Thời gian hoàn vốn CAC | 420.000 ÷ (99.000 − 28.000 − 36.885) = 420.000 ÷ 34.115 ≈ 12,3 tháng | ≤ 6 / 6–12 / > 12 tháng | TỰ TÍNH | (kết quả) | ĐỎ |
+| KẾT QUẢ | G2 | Thời gian hoàn vốn CAC | 420.000 ÷ (99.000 − 28.000 − 36.885) = 420.000 ÷ 34.115 ≈ 12,3 tháng (tạm dùng CAC 420.000đ của Khối 1 vì Khối 2 chưa có chi quảng cáo tháng) | ≤ 6 / 6–12 / > 12 tháng | TỰ TÍNH | (kết quả) | ĐỎ |
 
 ## 5 luật (⏹ = luật ngừng)
 
@@ -50,4 +50,5 @@ Tính từ 14/12/2026: ngày 30 = 13/01/2027, ngày 60 = 12/02/2027, ngày 90 = 
 | L2 · Kích hoạt ngày đầu | Đã có số thô 34% nhưng chưa có mốc: đo 2 đợt tuần theo định nghĩa chặt (lọc biên bản demo, cuộc ghi dưới 5 phút, tạo sau 24 giờ); số thô 34% có thể đang đếm cả biên bản demo | 28/12/2026 |
 | O2 · Tỷ lệ huỷ gói tháng | Webhook gia hạn / huỷ / thanh toán thất bại từ cổng thanh toán vào bảng `subscription_events`, và một kỳ gia hạn trọn vẹn của lứa 610 người trả tiền đầu tiên; kiểm luôn giả định "người ngừng ghi biên bản thì huỷ" mà L1 dựa vào | 14/01/2027 |
 | G1 · LTV / CAC | O2 thật của ít nhất 2 kỳ gia hạn, cộng O3 sau khi Luật 3 chạy | 14/02/2027 |
+| G2 · CAC tháng (dùng trong G1, G2) | Chi quảng cáo theo tháng từ tài khoản quảng cáo, cộng mã chiến dịch gắn vào mỗi người trả tiền mới để đếm đúng "người trả tiền mới đến từ quảng cáo"; có rồi thì O1 tụt sẽ hiện ngay ở G2 | 14/01/2027 |
 | L3 · Chi phí AI nhóm dùng nặng (bản tuần) | Hiện chỉ có số tháng của Khối 1; cần gắn `user_id` vào log gọi mô hình (phút ghi âm, token) để tính theo tuần và xếp hạng đúng nhóm 10% | 28/12/2026 |
