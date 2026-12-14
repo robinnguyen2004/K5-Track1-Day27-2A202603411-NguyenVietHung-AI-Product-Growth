@@ -1,8 +1,19 @@
 # Nhật ký hỗ trợ AI
 
-Ghi việc nào AI làm, việc nào bạn làm, và bạn kiểm lại thế nào. Ghi cả gợi ý của AI mà bạn **từ chối** và vì sao. Không trừ điểm vì dùng AI nhiều; chỉ trừ khi khai thiếu, hoặc không kiểm lại. Không dùng AI thì thay bảng bằng dòng `Không dùng AI trong bài này.` Xem [hướng dẫn](../docs/07-tram-5-cong-va-dashboard.md#ai-log).
+Công cụ: Claude Code (Claude Opus 5.5), chạy trong VS Code trên repo này. Tôi giao cho AI soạn bản nháp cả 5 trạm từ đề (README, RUBRIC, docs/01–08) và deck Day 27; tôi chọn bài, chọn cách commit, và chịu trách nhiệm duyệt lại từng con số trước khi nộp.
+
+**Khai báo trung thực về Khối 2:** khi đọc thư mục `docs/` để hiểu đề, AI đã đọc cả `docs/08-khoi-2-so-thang-dau.md` (số tháng đầu) trước khi đặt ngưỡng. Để không "đặt đích sau khi bắn", mọi ngưỡng được suy **chỉ** từ Khối 1 (TỰ TÍNH) hoặc deck (NGÀNH), theo một quy tắc chung viết ra trước (xanh = mục tiêu Khối 1, đỏ = trượt quá một nửa mục tiêu), và được commit ở `825c027` trước khi dashboard có màu. Người chấm có thể kiểm: không ngưỡng nào dùng số của Khối 2 trong phép tính.
 
 | Việc | AI hay bạn? | Kiểm lại thế nào |
 |---|---|---|
-| <!-- TODO: ví dụ "Phân tầng 8 chỉ số" --> | <!-- TODO: ví dụ "AI soi, tôi quyết" --> | <!-- TODO: ví dụ "AI đòi thêm NPS; từ chối vì không viết được cột predicts" --> |
-| | | |
+| Chọn bài A · Keeply và cách commit (ngưỡng trước, màu sau) | Tôi quyết, AI đề xuất | AI đề xuất bài A vì Khối 1 đủ số cho nhiều ngưỡng TỰ TÍNH; tôi đồng ý. Tôi cho phép AI commit đúng 2 lần, không push |
+| Chốt loại B2C, bảng đo được / chưa đo được (Trạm 1) | AI soạn, tôi duyệt | Đối chiếu ba câu hỏi với đề: một người vừa trả tiền vừa dùng, không trung gian. Hai dòng "Chưa biết cách đo" (giữ chân 12 tháng, LTV/CAC) để nguyên, không giấu |
+| Chọn 8 chỉ số, xếp 3 tầng, viết thẻ đèn (Trạm 2) | AI soạn, tôi duyệt | Chạy `scripts/kiem_nop_bai.py`: 3 báo sớm · 3 vận hành · 2 kết quả, có 2 chỉ số chi phí AI (L3, O3). Loại "số người dùng hoạt động hằng ngày (DAU)" vì biên bản đi theo nhịp họp tuần, không viết được `predicts` đúng nhịp; loại NPS vì không ai đi lấy số hằng tuần và không có ngưỡng có nguồn |
+| Suy 6 ngưỡng TỰ TÍNH từ Khối 1 (L1, L3, O2, O3, G1, G2) | AI tính, kiểm bằng script | Bấm lại toàn bộ bằng một script Python riêng: lãi gộp 99.000 − 28.000 = 71.000đ; LTV/CAC ≥ 3 → huỷ ≤ 5,63%/tháng ≈ 1,33%/tuần; LTV/CAC 1,5 → 11,27%/tháng ≈ 2,72%/tuần; hoàn vốn 6 / 12 tháng → chi phí AI ≤ 29.000đ / 64.000đ. Kiểm lỗi hay gặp của docs/05: LTV tính trên lãi gộp (đã trừ chi phí AI), không trên doanh thu |
+| Ngưỡng NGÀNH cho O1 (RevenueCat 03/2026) | AI chọn từ deck, tôi duyệt | Đối chiếu slide "AI bán dễ hơn, nhưng giữ khó hơn" và "Bộ chỉ số B2C": 8,5% / 5,6%. Ghi rõ giới hạn: RevenueCat đo dùng thử có hạn, Keeply là gói miễn phí |
+| Ngưỡng L2 kích hoạt ngày đầu | AI đề xuất TỰ ĐO, tôi giữ | Từ chối dùng mốc "30%" của deck làm ngưỡng vì deck ghi rõ dòng này không có chuẩn ngành (đó là số ví dụ, không phải số của Keeply); biên độ 5 điểm % tính từ sai số mẫu ±2,8 điểm % ở đợt 1.000 người |
+| Viết 5 luật và guardrail (Trạm 4) | AI soạn, tôi duyệt | Soát theo docs/06: vế THÌ bắt đầu bằng động từ, không có "xem xét / cân nhắc"; 2 luật ⏹ (L1, O3); mỗi KHÔNG THÌ chặn một biến thể của "đổ thêm quảng cáo" hoặc "giảm giá / tăng giá cả làng". Bấm lại giá gói Pro: 85.000 + 420.000 ÷ 6 = 155.000đ → làm tròn 159.000đ; giảm giá 79.000đ → hoàn vốn 420.000 ÷ 51.000 ≈ 8,2 tháng |
+| Gợi ý bị loại khi viết luật | AI tự phản biện, tôi quyết | Bỏ phương án "Luật 3 THÌ bỏ hẳn gói miễn phí" vì giết luôn đèn L2 và cửa kích hoạt; đổi thành cắt trần 3 → 1 cuộc họp. Bỏ khung "TRONG 1 tháng" cho Luật 2 (L3), dùng 2 tháng để tránh hiệu ứng tò mò của tháng đầu |
+| Tô màu dashboard bằng Khối 2 (Trạm 5) | AI tính, kiểm bằng script | Chỉ làm sau commit ngưỡng `825c027`. Bấm lại: L1 đợt 3 = 1 − (13 ÷ 20)^(1/2) ≈ 19,4%/tuần; O3 = 9.000 × 2.500 ÷ 610 ≈ 36.885đ; G2 = 420.000 ÷ 34.115 ≈ 12,3 tháng. Chỉ số không tính được từ Khối 2 (L2 chưa có mốc, O2, G1) để XÁM và ghi vào "Chưa đo được" |
+| Xác định luật chạy đầu tiên | AI đề xuất, tôi duyệt | Đối chiếu vế TRONG / VÀ của cả 5 luật: L1 đỏ nhưng mới 1 đợt nên Luật 1 chưa chạy; L3 đỏ nhưng mới 1 tháng nên Luật 2 chưa chạy; chỉ Luật 3 đủ điều kiện |
+| Cổng 30 / 60 / 90 và kill criteria | AI soạn, tôi duyệt | Kiểm: ngày 30 là cổng học (mốc L2), không có mục tiêu doanh thu; mỗi cổng một chỉ số; FIX chỉ dùng một lần cho L1 ở ngày 60; ngày tính từ 14/12/2026 (13/01, 12/02, 14/03/2027) |

@@ -114,6 +114,6 @@ Giờ tính từ lúc bắt đầu buổi. Giảng viên có thể xê dịch t�
 
 <!-- Viết ở Trạm 5, sau khi đã tô màu dashboard. Mỗi dòng một câu, có số. -->
 
-- Đèn bật trước: <!-- Điền: id và tên chỉ số, đang bao nhiêu, màu gì (XANH / VÀNG / ĐỎ / XÁM) -->
-- Luật chạy đầu tiên: <!-- Điền: "Luật N", vì số nào trong Khối 2 vượt ngưỡng nào -->
-- Tôi sẽ KHÔNG: <!-- Điền: việc bạn sẽ không làm dù đèn đỏ (vế KHÔNG THÌ của luật đó) -->
+- Đèn bật trước: L1 · độ phẳng đường giữ chân sau W4 đang ĐỎ: đợt 3 (sau chiến dịch quảng cáo lớn) rơi 19,4%/tuần từ W4 tới W6, gấp 7 lần vạch đỏ 2,7%/tuần, trong khi đợt 1–2 chỉ rơi 1,8–2,0%/tuần.
+- Luật chạy đầu tiên: Luật 3 ⏹ (O3), vì 9.000 người miễn phí × 2.500đ ÷ 610 người trả tiền ≈ 36.885đ chi phí AI mỗi người trả tiền phải gánh, vượt vạch đỏ 36.000đ ngay tháng đầu, nên tôi cắt trần gói miễn phí từ 3 xuống 1 cuộc họp/tháng; Luật 1 chạy tiếp nếu đợt 4 cũng rơi quá 2,7%/tuần.
+- Tôi sẽ KHÔNG: đóng hẳn gói miễn phí hay tăng giá gói 99.000đ để bù tiền AI, và không chạy thêm chiến dịch quảng cáo lớn nào trước khi biết đợt 4 có rơi như đợt 3 không.
